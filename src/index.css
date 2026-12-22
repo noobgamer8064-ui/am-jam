@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+/* Locally bundled Bangla fonts (with Google Fonts fallback) */
+@font-face {
+  font-family: "Tiro Bangla Local";
+  src: url("/assets/fonts/tiro_bangla.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Hind Siliguri Local";
+  src: url("/assets/fonts/hind_siliguri.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  /* Deep-green felt tabletop & surface hierarchy */
+  --color-felt-void: #072219;
+  --color-felt-deep: #0b3325;
+  --color-felt-mid: #104332;
+  --color-felt-light: #175742;
+  --color-felt-highlight: #1e6a51;
+  --color-felt-border: #28785d;
+
+  /* Card surfaces */
+  --color-card-ivory: #fbf5df;
+  --color-card-ivory-shade: #f0e5c3;
+  --color-card-edge: #d8c69c;
+  --color-coconut-jade: #2a6249;
+  --color-coconut-jade-light: #377a5c;
+  --color-coconut-jade-deep: #1a4230;
+
+  /* Antique gold accents */
+  --color-gold-bright: #f0d47e;
+  --color-gold-primary: #d4af37;
+  --color-gold-muted: #a98828;
+
+  /* Ink & typography */
+  --color-ink-dark: #1e1a12;
+  --color-ink-muted: #5d5342;
+  --color-cream-text: #faf3e0;
+  --color-cream-muted: #b7c9c0;
+
+  /* Status & semantic */
+  --color-crimson-alert: #c8453b;
+  --color-crimson-soft: #471f1c;
+  --color-jade-ready: #56c58b;
+  --color-amber-wait: #e6b44c;
+
+  /* Fruit identity accent colors */
+  --color-fruit-mango: #d47b0a;
+  --color-fruit-jamun: #4f2169;
+  --color-fruit-jackfruit: #6b6a1a;
+  --color-fruit-lychee: #b8292f;
+  --color-fruit-guava: #4e8c4a;
+  --color-fruit-pineapple: #c98a16;
+  --color-fruit-watermelon: #c4303b;
+  --color-fruit-coconut: #ebd38c;
+
+  /* Typography */
+  --font-display: "Tiro Bangla Local", "Tiro Bangla", Georgia, serif;
+  --font-sans: "Hind Siliguri Local", "Hind Siliguri", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    font-family: var(--font-sans);
+    background-color: #0b3325;
+    color: #faf3e0;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.felt-backdrop {
+  background:
+    radial-gradient(circle at 50% 30%, rgba(240, 212, 126, 0.11) 0%, rgba(240, 212, 126, 0) 58%),
+    radial-gradient(ellipse at 50% 38%, #1e6a51 0%, #104332 34%, #0b3325 68%, #072219 100%);
+  position: relative;
+}
+
+.felt-backdrop::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.28;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    radial-gradient(rgba(0, 0, 0, 0.14) 1px, transparent 1px);
+  background-size: 26px 26px, 19px 19px;
+  background-position: 0 0, 9px 11px;
+  z-index: 0;
+}
+
+@keyframes card-shake {
+  0%, 100% { transform: translateX(0); }
+  16% { transform: translateX(10px); }
+  33% { transform: translateX(-10px); }
+  50% { transform: translateX(9px); }
+  66% { transform: translateX(-9px); }
+  83% { transform: translateX(5px); }
+}
+
+.animate-card-shake {
+  animation: card-shake 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-clockwise {
+  animation: spin-slow 14s linear infinite;
+}
+
+.animate-spin-clockwise-reduced {
+  animation: spin-slow 60s linear infinite;
+}
+
+@keyframes banner-slide-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -18px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.animate-banner-in {
+  animation: banner-slide-in 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes trophy-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-trophy-pop {
+  animation: trophy-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes deal-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(-90px) scale(0.84);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-deal-in {
+  animation: deal-card-in 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin-clockwise,
+  .animate-spin-clockwise-reduced,
+  .animate-card-shake,
+  .animate-deal-in,
+  .animate-trophy-pop,
+  .animate-banner-in {
+    animation: none !important;
+  }
+}
+
+/* Custom subtle scrollbars matching felt theme */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #072219;
+}
+::-webkit-scrollbar-thumb {
+  background: #28785d;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d4af37;
+}

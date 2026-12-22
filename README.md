@@ -1,11 +1,29 @@
-<div align="center">
+# আম - জাম (React Web App)
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+A nostalgic real-time multiplayer Bangla fruit card game for 2–7 human and computer players on a deep-green felt tabletop, rewritten from Android (Kotlin/Jetpack Compose) to React, TypeScript, Vite, and Tailwind CSS.
 
-  <h1>Built with AI Studio</h2>
+## Features
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- **Classic 4N + 1 Fruit Deck**: Core fruits (আম, জাম, কাঁঠাল, লিচু), optional fruits (পেয়ারা, আনারস, তরমুজ) for 5–7 player rooms, and 1 special green ডাব card. Card faces always display Bangla script and Bangla numerals (১–৪).
+- **2–7 Players (Human + Computer Bots)**: Mix real players and Easy, Medium, or Hard AI bots while enforcing at least 1 human player per room.
+- **Real-Time Multiplayer via Supabase**: Uses Supabase Auth (anonymous & email sign-in), PostgreSQL RPCs, and Phoenix Realtime WebSockets. See `SUPABASE_SETUP.md` and `supabase/sql/` for deploying the database schema.
+- **Full Game Flow**: Home, Profile, Create/Join Room, Lobby, oval Game Table with fanned hand and curved card-pass animation, Round Results, Tournament Leaderboard (with shared tie ranks), How to Play, and Settings (Sound, Haptics, Reduce Motion, Bangla/English UI, Connection Test).
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Run Locally
 
-</div>
+```bash
+npm install
+npm run dev
+```
+
+The development server runs on `http://0.0.0.0:3000`.
+
+## Build
+
+```bash
+npm run build
+```
+
+## Optional Environment Variables
+
+Copy `.env.example` to `.env` if overriding the public Supabase client URL or publishable key (`VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`). Never place a `service_role` or secret key in any `VITE_*` variable.

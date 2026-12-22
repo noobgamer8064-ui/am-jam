@@ -1,0 +1,6 @@
+{
+  "name": "আম - জাম",
+  "description": "A nostalgic real-time multiplayer Bangla fruit card game for 2–7 human and computer players on a deep-green felt tabletop.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
